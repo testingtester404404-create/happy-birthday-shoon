@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — A Tribute to You</title>
+
+  <!--
+    =========================================================================
+    EASY CUSTOMIZATION GUIDE
+    1. Place your 5 photos in the SAME folder as this HTML file, named:
+       - photo1.jpg  (Misty mountain & white-and-black cardigan)
+       - photo2.jpg  (Warm sunlit cream top among trees)
+       - photo3.jpg  (Twilight sunset overlook & sage top)
+       - photo4.jpg  (Green eyelet blouse & longyi, pastel evening sky)
+       - photo5.jpg  (Golden Rock / Kyaiktiyo Pagoda in golden hour)
+       (Or search for "photo1.jpg" .. "photo5.jpg" below to use other paths.)
+    2. Customize her name: search for "My Dearest" and replace it with her name.
+    3. Customize your name: search for "Someone Who Admires You" in the letter.
+    =========================================================================
+  -->
+
+  <!-- Google Fonts: Cormorant Garamond, DM Sans, Pinyon Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            parchment: '#F3ECE1',
+            ink: '#2C2420',
+            inkSoft: '#6B5F58',
+            rose: '#C88A84',
+            gold: '#B8924A',
+            goldLight: '#DBC28E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF6F0;
+      --ink: #2C2420;
+      --rose: #C88A84;
+      --gold: #B8924A;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.025;
+      background-image: radial-gradient(#2C2420 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    /* Hero Ambient Gradient */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(200, 138, 132, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, rgba(184, 146, 74, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(145, 168, 178, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, #F5EDE3 0%, #FAF6F0 65%, #FAF6F0 100%);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hardcoded Photo Framing */
+    .photo-frame {
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+    }
+    .photo-frame:hover {
+      transform: translateY(-4px);
+    }
+    .photo-well {
+      background: linear-gradient(145deg, #EFE7DB 0%, #E5DBCC 100%);
+    }
+    .photo-frame img {
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Per-chapter subtle ambient shadows */
+    .shadow-ch1 { box-shadow: 0 24px 60px -22px rgba(108, 145, 168, 0.35); }
+    .shadow-ch2 { box-shadow: 0 24px 60px -22px rgba(196, 152, 82, 0.35); }
+    .shadow-ch3 { box-shadow: 0 24px 60px -22px rgba(198, 108, 88, 0.32); }
+    .shadow-ch4 { box-shadow: 0 24px 60px -22px rgba(200, 138, 132, 0.34); }
+    .shadow-ch5 { box-shadow: 0 24px 60px -22px rgba(184, 146, 74, 0.42); }
+
+    /* Background Ambient Canvas & Confetti Canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #D98E86 0%, #A94B47 55%, #7E2F2C 100%);
+      box-shadow: 0 8px 20px rgba(126, 47, 44, 0.32), inset 0 2px 5px rgba(255, 225, 220, 0.45);
+    }
+
+    /* Candle Flame & Smoke */
+    @keyframes flicker {
+      0%, 100% { transform: translateX(-50%) scaleY(1) rotate(-1deg); opacity: 1; }
+      25% { transform: translateX(-50%) scaleY(1.09) rotate(2deg); opacity: 0.92; }
+      50% { transform: translateX(-50%) scaleY(0.94) rotate(-2deg); opacity: 1; }
+      75% { transform: translateX(-50%) scaleY(1.06) rotate(1deg); opacity: 0.95; }
+    }
+    .candle-flame {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 16px;
+      height: 28px;
+      background: radial-gradient(ellipse at bottom, #FFFBE0 0%, #FFD166 42%, #E07A5F 82%, transparent 100%);
+      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.85), 0 0 42px rgba(224, 122, 95, 0.45);
+      transform-origin: center bottom;
+      animation: flicker 1.8s infinite ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .candle-flame.blown-out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.72; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(2.4); }
+    }
+    .smoke-puff {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: rgba(155, 145, 136, 0.48);
+      filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .smoke-puff.active {
+      animation: smokeRise 1.7s ease-out forwards;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .float-slow {
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF6F0; }
+    ::-webkit-scrollbar-thumb { background: #D8CDBE; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8924A; }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose/30 selection:text-ink">
+
+  <!-- Ambient Floating Golden Dust & Petals -->
+  <canvas id="ambientCanvas"></canvas>
+  <!-- Interactive Celebration Sparkles -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Minimal Top Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <a href="#hero" class="font-serif italic text-lg sm:text-xl tracking-wide text-ink/90 hover:text-gold transition-colors">
+        For You
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.22em] text-inkSoft">
+        <a href="#chapter-1" class="hover:text-ink transition-colors">01</a>
+        <a href="#chapter-2" class="hover:text-ink transition-colors">02</a>
+        <a href="#chapter-3" class="hover:text-ink transition-colors">03</a>
+        <a href="#chapter-4" class="hover:text-ink transition-colors">04</a>
+        <a href="#chapter-5" class="hover:text-ink transition-colors">05</a>
+        <a href="#gallery" class="hover:text-ink transition-colors">Gallery</a>
+        <a href="#letter" class="hover:text-ink transition-colors">Letter</a>
+      </nav>
+      <a
+        href="#wish"
+        class="text-xs uppercase tracking-[0.18em] px-4 py-2 rounded-full border border-gold/40 bg-ivory/75 backdrop-blur-md text-ink hover:bg-gold hover:text-white transition-all duration-300"
+      >
+        Make a Wish
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. OPENING HERO SECTION
+  ========================================================== -->
+  <section id="hero" class="hero-bg relative min-h-screen flex items-center justify-center px-6 py-24 overflow-hidden">
+    <div class="pointer-events-none absolute w-[540px] h-[540px] sm:w-[720px] sm:h-[720px] rounded-full border border-gold/15"></div>
+    <div class="pointer-events-none absolute w-[360px] h-[360px] sm:w-[500px] sm:h-[500px] rounded-full border border-rose/20"></div>
+
+    <div class="relative z-20 max-w-3xl mx-auto text-center">
+      <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold font-medium mb-6 reveal visible">
+        A Birthday Tribute
+      </p>
+
+      <h1 class="font-script text-6xl sm:text-8xl md:text-9xl text-gold leading-none reveal visible">
+        Happy Birthday
+      </h1>
+
+      <!-- EDIT HER NAME HERE -->
+      <div class="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-wide text-ink mt-3 mb-8 reveal visible">
+        My Dearest
+      </div>
+
+      <p class="max-w-lg mx-auto text-base sm:text-lg text-inkSoft font-light leading-relaxed mb-14 reveal visible">
+        Five quiet moments, five different skies, and a small tribute to the grace and warmth you bring into the world.
+      </p>
+
+      <a
+        href="#chapter-1"
+        class="inline-flex flex-col items-center gap-3 text-xs uppercase tracking-[0.28em] text-inkSoft hover:text-gold transition-colors reveal visible"
+      >
+        <span>Scroll to begin</span>
+        <span class="float-slow w-[1px] h-10 bg-gradient-to-b from-gold to-transparent"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. FIVE ORDERED PHOTO CHAPTERS (STRICTLY 1 TO 5)
+  ========================================================== -->
+  <main class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-28 sm:space-y-40">
+
+    <!-- CHAPTER 01 — photo1.jpg (Misty Mountain Blue/Green) -->
+    <section id="chapter-1" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+      <div class="lg:col-span-6 order-1">
+        <div class="photo-frame shadow-ch1 rounded-3xl p-3 bg-white/85 border border-[#C9DCE6]">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
+            <img
+              src="photo1.jpg"
+              alt="Chapter 01 - Calm beauty above the clouds"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-inkSoft/75">
+            <span>Photo 01</span>
+            <span>Misty Peaks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 order-2 lg:pl-6">
+        <div class="inline-flex items-center gap-3 mb-5">
+          <span class="w-8 h-[1px] bg-[#6E94A6]"></span>
+          <span class="text-xs uppercase tracking-[0.3em] text-[#557B8D] font-medium">Chapter 01 · Above the Clouds</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal leading-tight mb-6">
+          Calm Beauty Above the Clouds
+        </h2>
+        <p class="text-base sm:text-lg text-inkSoft font-light leading-relaxed mb-8">
+          Standing high against misty mountain peaks and a soft blue sky, wrapped in a cozy white-and-black cardigan, there is a quiet peace that surrounds you—effortless, gentle, and refreshing like morning air.
+        </p>
+        <p class="font-serif italic text-lg text-ink/70 border-l-2 border-[#A4C1CF] pl-4">
+          “Some people feel like clear mountain skies after a long week.”
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02 — photo2.jpg (Warm Sunlit Amber/Cream) -->
+    <section id="chapter-2" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+      <div class="lg:col-span-6 order-2 lg:order-1 lg:pr-6">
+        <div class="inline-flex items-center gap-3 mb-5">
+          <span class="w-8 h-[1px] bg-[#C4964C]"></span>
+          <span class="text-xs uppercase tracking-[0.3em] text-[#A67B34] font-medium">Chapter 02 · Warm Afternoon Sunshine</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal leading-tight mb-6">
+          Sunlight That Matches Your Smile
+        </h2>
+        <p class="text-base sm:text-lg text-inkSoft font-light leading-relaxed mb-8">
+          In a cream knitted top bathed in dappled golden light beneath the trees, your warm smile makes the whole afternoon glow. You have a rare way of turning simple moments into lasting warmth.
+        </p>
+        <p class="font-serif italic text-lg text-ink/70 border-l-2 border-[#DFC086] pl-4">
+          “Golden hour only ever borrows its brightness from a smile like yours.”
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 order-1 lg:order-2">
+        <div class="photo-frame shadow-ch2 rounded-3xl p-3 bg-white/85 border border-[#E9D7B7]">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
+            <img
+              src="photo2.jpg"
+              alt="Chapter 02 - Warm afternoon sunshine"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-inkSoft/75">
+            <span>Photo 02</span>
+            <span>Sunlit Amber</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03 — photo3.jpg (Deep Twilight Coral/Dusk) -->
+    <section id="chapter-3" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+      <div class="lg:col-span-6 order-1">
+        <div class="photo-frame shadow-ch3 rounded-3xl p-3 bg-gradient-to-br from-[#F7E5DF] via-white to-[#EAE4E8] border border-[#E4C2B7]">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
+            <img
+              src="photo3.jpg"
+              alt="Chapter 03 - Twilight magic at dusk"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-inkSoft/75">
+            <span>Photo 03</span>
+            <span>Dusk Horizon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 order-2 lg:pl-6">
+        <div class="inline-flex items-center gap-3 mb-5">
+          <span class="w-8 h-[1px] bg-[#C96F5B]"></span>
+          <span class="text-xs uppercase tracking-[0.3em] text-[#B35B48] font-medium">Chapter 03 · Twilight Magic at Dusk</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal leading-tight mb-6">
+          Even More Lovely at Dusk
+        </h2>
+        <p class="text-base sm:text-lg text-inkSoft font-light leading-relaxed mb-8">
+          At a scenic overlook where the sky burns soft orange and coral above the fading hills, your quiet poise in a soft sage top feels like a scene painted just for the evening.
+        </p>
+        <p class="font-serif italic text-lg text-ink/70 border-l-2 border-[#E09B8B] pl-4">
+          “When the day slows down and the horizon glows, everything feels right.”
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04 — photo4.jpg (Pastel Pink & Gold Traditional) -->
+    <section id="chapter-4" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+      <div class="lg:col-span-6 order-2 lg:order-1 lg:pr-6">
+        <div class="inline-flex items-center gap-3 mb-5">
+          <span class="w-8 h-[1px] bg-rose"></span>
+          <span class="text-xs uppercase tracking-[0.3em] text-[#B3756F] font-medium">Chapter 04 · Grace &amp; Tradition</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal leading-tight mb-6">
+          Grace &amp; Timeless Tradition
+        </h2>
+        <p class="text-base sm:text-lg text-inkSoft font-light leading-relaxed mb-8">
+          Dressed in a delicate lime-green eyelet blouse and patterned longyi beside ornate gold and ironwork under a pastel evening sky, you carry timeless elegance with such natural grace.
+        </p>
+        <p class="font-serif italic text-lg text-ink/70 border-l-2 border-rose/70 pl-4">
+          “Rooted in heritage, softened by pastel skies, and unforgettable in every detail.”
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 order-1 lg:order-2">
+        <div class="photo-frame shadow-ch4 rounded-3xl p-3 bg-white/85 border border-[#EBCAC6]">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
+            <img
+              src="photo4.jpg"
+              alt="Chapter 04 - Grace and timeless tradition"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-inkSoft/75">
+            <span>Photo 04</span>
+            <span>Pastel &amp; Gold</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05 — photo5.jpg (Radiant Golden & Sapphire Blue) -->
+    <section id="chapter-5" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+      <div class="lg:col-span-6 order-1">
+        <div class="photo-frame shadow-ch5 rounded-3xl p-3 bg-white/85 border border-gold/45">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
+            <img
+              src="photo5.jpg"
+              alt="Chapter 05 - Golden moments and wonder"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="pt-3 pb-1 px-2 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-inkSoft/75">
+            <span>Photo 05</span>
+            <span>Kyaiktiyo · Golden Rock</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 order-2 lg:pl-6">
+        <div class="inline-flex items-center gap-3 mb-5">
+          <span class="w-8 h-[1px] bg-gold"></span>
+          <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Chapter 05 · Golden Moments &amp; Wonder</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink font-normal leading-tight mb-6">
+          Golden Light Beneath Blue Skies
+        </h2>
+        <p class="text-base sm:text-lg text-inkSoft font-light leading-relaxed mb-8">
+          Standing before the iconic Golden Rock of Kyaiktiyo Pagoda in radiant golden hour sunlight, your smile shines against a clear sapphire sky. May your year ahead feel just as bright, blessed, and full of wonder.
+        </p>
+        <p class="font-serif italic text-lg text-ink/70 border-l-2 border-gold pl-4">
+          “Here is to golden days, clear skies, and every quiet prayer answered.”
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       3. 5-PHOTO GALLERY STRIP & LIGHTBOX
+  ========================================================== -->
+  <section id="gallery" class="relative z-20 py-20 sm:py-28 bg-parchment/75 border-y border-gold/15">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold mb-3">A Keepsake Collection</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-ink font-normal">All Five Moments Together</h2>
+        <p class="text-sm text-inkSoft mt-3 font-light">Select any photograph to view it in full</p>
+      </div>
+
+      <div class="flex md:grid md:grid-cols-5 gap-5 overflow-x-auto pb-5 md:pb-0 snap-x snap-mandatory">
+        <button onclick="openLightbox(0)" class="group snap-center shrink-0 w-56 md:w-auto text-left bg-white p-2.5 pb-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-ink/5">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-xl">
+            <img src="photo1.jpg" alt="Photo 1 - Above the Clouds" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between">
+            <span class="font-serif italic text-sm text-ink">Above the Clouds</span>
+            <span class="text-[10px] uppercase tracking-widest text-inkSoft/60">01</span>
+          </div>
+        </button>
+
+        <button onclick="openLightbox(1)" class="group snap-center shrink-0 w-56 md:w-auto text-left bg-white p-2.5 pb-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-ink/5">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-xl">
+            <img src="photo2.jpg" alt="Photo 2 - Afternoon Sunshine" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between">
+            <span class="font-serif italic text-sm text-ink">Afternoon Sunshine</span>
+            <span class="text-[10px] uppercase tracking-widest text-inkSoft/60">02</span>
+          </div>
+        </button>
+
+        <button onclick="openLightbox(2)" class="group snap-center shrink-0 w-56 md:w-auto text-left bg-white p-2.5 pb-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-ink/5">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-xl">
+            <img src="photo3.jpg" alt="Photo 3 - Twilight Magic" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between">
+            <span class="font-serif italic text-sm text-ink">Twilight Magic</span>
+            <span class="text-[10px] uppercase tracking-widest text-inkSoft/60">03</span>
+          </div>
+        </button>
+
+        <button onclick="openLightbox(3)" class="group snap-center shrink-0 w-56 md:w-auto text-left bg-white p-2.5 pb-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-ink/5">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-xl">
+            <img src="photo4.jpg" alt="Photo 4 - Grace & Tradition" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between">
+            <span class="font-serif italic text-sm text-ink">Grace &amp; Tradition</span>
+            <span class="text-[10px] uppercase tracking-widest text-inkSoft/60">04</span>
+          </div>
+        </button>
+
+        <button onclick="openLightbox(4)" class="group snap-center shrink-0 w-56 md:w-auto text-left bg-white p-2.5 pb-4 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-ink/5">
+          <div class="photo-well relative aspect-[3/4] w-full overflow-hidden rounded-xl">
+            <img src="photo5.jpg" alt="Photo 5 - Golden Moments" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between">
+            <span class="font-serif italic text-sm text-ink">Golden Moments</span>
+            <span class="text-[10px] uppercase tracking-widest text-inkSoft/60">05</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. HEARTFELT LETTER SECTION
+  ========================================================== -->
+  <section id="letter" class="relative z-20 max-w-3xl mx-auto px-5 sm:px-8 py-24 sm:py-32">
+    <div class="reveal relative bg-[#FFFDFA] rounded-3xl p-4 sm:p-6 shadow-[0_30px_80px_-25px_rgba(44,36,32,0.14)] border border-gold/30">
+      <!-- Inner double-line parchment frame -->
+      <div class="rounded-2xl border border-gold/25 px-6 py-12 sm:px-14 sm:py-16">
+        <!-- Crimson & Gold Wax Seal -->
+        <div class="wax-seal w-14 h-14 rounded-full flex items-center justify-center mx-auto -mt-20 mb-8 text-[#FBE8E3] font-script text-3xl border border-goldLight/40">
+          B
+        </div>
+
+        <p class="text-center text-xs uppercase tracking-[0.35em] text-gold mb-8">A Quiet Letter</p>
+
+        <div class="space-y-5 font-serif text-lg sm:text-xl text-ink/90 leading-relaxed">
+          <p>My Dearest,</p>
+          <p>
+            Happy Birthday. I wanted to give you something calm, thoughtful, and entirely yours—a small space on the web dedicated to how effortlessly lovely you are.
+          </p>
+          <p>
+            Thank you for the warmth you carry, for the kindness you show, and for the quiet way your presence brightens ordinary days. Looking through these five photographs—from misty mountaintops and sunlit trees to glowing twilight, graceful tradition, and golden skies—only reminds me how much light you bring wherever you go.
+          </p>
+          <p>
+            In the year ahead, I wish you deep peace, genuine laughter, gentle mornings, and the courage to chase every dream close to your heart. You deserve nothing less than the very best.
+          </p>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-gold/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-inkSoft mb-1">With admiration,</p>
+            <!-- EDIT YOUR NAME HERE -->
+            <p class="font-script text-4xl sm:text-5xl text-gold leading-none">Someone Who Admires You</p>
+          </div>
+          <span class="text-xs uppercase tracking-[0.22em] text-inkSoft/60">Birthday Edition</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         5. INTERACTIVE BIRTHDAY CANDLE & WISH SECTION
+    ========================================================== -->
+    <div id="wish" class="reveal mt-20 text-center bg-gradient-to-b from-parchment/70 to-ivory rounded-3xl p-10 sm:p-14 border border-rose/25">
+      <p class="text-xs uppercase tracking-[0.32em] text-gold mb-3">Close Your Eyes</p>
+      <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3">Make a Birthday Wish</h3>
+      <p class="text-sm sm:text-base text-inkSoft font-light max-w-md mx-auto mb-12">
+        Tap the candle or press the button below to blow it out and send your wish into the year ahead.
+      </p>
+
+      <div class="flex flex-col items-center justify-center mb-10">
+        <button
+          id="candleBtn"
+          aria-label="Make a wish and blow out the candle"
+          class="group relative focus:outline-none cursor-pointer transition-transform hover:scale-105"
+        >
+          <div class="relative w-6 h-24 mx-auto">
+            <div id="candleFlame" class="candle-flame"></div>
+            <div id="smokePuff" class="smoke-puff"></div>
+            <div class="w-[2px] h-3 bg-ink/80 mx-auto -mb-1 relative z-10"></div>
+            <div class="w-5 h-24 mx-auto rounded-t-md rounded-b-sm bg-gradient-to-r from-[#F5E4C3] via-[#FFFDF7] to-[#E6CF9F] border border-gold/25 shadow-sm"></div>
+          </div>
+          <!-- Cake Tiers -->
+          <div class="w-32 h-5 bg-gradient-to-r from-rose/65 via-[#E8BDB8] to-rose/65 rounded-t-xl border border-rose/40 shadow-sm mx-auto"></div>
+          <div class="w-36 h-10 bg-gradient-to-r from-[#F0E7DB] via-[#FFFDFA] to-[#E8DCCE] rounded-b-lg border-x border-b border-gold/20 shadow-md mx-auto"></div>
+          <div class="w-44 h-2.5 bg-gold/20 rounded-full mx-auto mt-1.5 blur-[1px]"></div>
+        </button>
+      </div>
+
+      <button
+        id="wishActionBtn"
+        class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gold text-white text-xs sm:text-sm uppercase tracking-[0.2em] hover:bg-ink transition-all duration-300 shadow-md hover:shadow-lg"
+      >
+        <span>Make a Wish &amp; Blow Out the Candle</span>
+      </button>
+
+      <div id="wishReveal" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-white/90 border border-gold/30 shadow-sm max-w-lg mx-auto">
+        <p class="font-script text-4xl sm:text-5xl text-gold mb-2">May all your wishes come true</p>
+        <p class="text-sm sm:text-base text-inkSoft font-light leading-relaxed">
+          Wishing you a year filled with peace, joy, adventure, and every beautiful thing your heart hopes for.
+        </p>
+        <button
+          id="relightBtn"
+          class="mt-5 text-xs uppercase tracking-[0.22em] text-gold hover:text-ink underline underline-offset-4 transition-colors"
+        >
+          Relight Candle
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. MINIMAL FOOTER
+  ========================================================== -->
+  <footer class="relative z-20 border-t border-gold/15 bg-parchment/50 py-10 px-6 text-center">
+    <p class="font-serif italic text-base sm:text-lg text-inkSoft">
+      Made with admiration, just for you
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       LIGHTBOX VIEWER
+  ========================================================== -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 backdrop-blur-sm p-4 sm:p-8"
+    onclick="if(event.target === this) closeLightbox();"
+  >
+    <button
+      onclick="closeLightbox()"
+      class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-2xl transition-colors"
+      aria-label="Close lightbox"
+    >
+      ×
+    </button>
+    <button
+      onclick="navigateLightbox(-1)"
+      class="absolute left-3 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-2xl transition-colors"
+      aria-label="Previous photo"
+    >
+      ‹
+    </button>
+    <div class="max-w-xl w-full text-center">
+      <div class="rounded-2xl overflow-hidden bg-parchment/5 shadow-2xl border border-white/10">
+        <img id="lightboxImg" src="photo1.jpg" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain mx-auto" />
+      </div>
+      <div class="mt-4 text-ivory">
+        <p id="lightboxCaption" class="font-serif italic text-xl"></p>
+        <p id="lightboxCounter" class="text-xs uppercase tracking-[0.25em] text-ivory/60 mt-1"></p>
+      </div>
+    </div>
+    <button
+      onclick="navigateLightbox(1)"
+      class="absolute right-3 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-2xl transition-colors"
+      aria-label="Next photo"
+    >
+      ›
+    </button>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT (Ambient Dust, Scroll Reveal, Lightbox, Candle)
+  ========================================================== -->
+  <script>
+    // Hardcoded gallery metadata strictly ordered 1 to 5
+    const galleryItems = [
+      { src: 'photo1.jpg', caption: 'Chapter 01 · Calm Beauty Above the Clouds' },
+      { src: 'photo2.jpg', caption: 'Chapter 02 · Warm Afternoon Sunshine' },
+      { src: 'photo3.jpg', caption: 'Chapter 03 · Twilight Magic at Dusk' },
+      { src: 'photo4.jpg', caption: 'Chapter 04 · Grace & Timeless Tradition' },
+      { src: 'photo5.jpg', caption: 'Chapter 05 · Golden Moments & Wonder' },
+    ];
+
+    // Scroll Reveal
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Navbar scroll tint
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 40) {
+        nav.classList.add('bg-ivory/85', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-gold/10');
+      } else {
+        nav.classList.remove('bg-ivory/85', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-gold/10');
+      }
+    });
+
+    // Lightbox Viewer
+    let currentIdx = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      renderLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+    function navigateLightbox(step) {
+      currentIdx = (currentIdx + step + galleryItems.length) % galleryItems.length;
+      renderLightbox();
+    }
+    function renderLightbox() {
+      const item = galleryItems[currentIdx];
+      lightboxImg.src = item.src;
+      lightboxCaption.textContent = item.caption;
+      lightboxCounter.textContent = `${currentIdx + 1} / ${galleryItems.length}`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    });
+
+    // Ambient Floating Golden Dust & Petals
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const aCtx = ambientCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let dust = [];
+    let sparkles = [];
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function initDust() {
+      dust = [];
+      const count = Math.min(34, Math.floor(window.innerWidth / 40));
+      const palette = [
+        'rgba(184, 146, 74, 0.28)',
+        'rgba(200, 138, 132, 0.28)',
+        'rgba(219, 194, 142, 0.35)',
+        'rgba(255, 248, 232, 0.45)',
+      ];
+      for (let i = 0; i < count; i++) {
+        dust.push({
+          x: Math.random() * ambientCanvas.width,
+          y: Math.random() * ambientCanvas.height,
+          r: Math.random() * 3.2 + 1.4,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -Math.random() * 0.28 - 0.06,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        });
+      }
+    }
+
+    function animateDust() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      dust.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = ambientCanvas.height + 10;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+        if (p.x < -10) p.x = ambientCanvas.width + 10;
+        if (p.x > ambientCanvas.width + 10) p.x = -10;
+        aCtx.beginPath();
+        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        aCtx.fillStyle = p.color;
+        aCtx.fill();
+      });
+      requestAnimationFrame(animateDust);
+    }
+
+    // Golden Sparkle / Confetti Burst
+    function launchSparkles(x, y, count = 110) {
+      const colors = ['#B8924A', '#DBC28E', '#C88A84', '#F5E4C3', '#FFFDF5'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6.5 + 2.2;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.2,
+          size: Math.random() * 6 + 2.8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 9,
+          life: 1,
+          decay: Math.random() * 0.011 + 0.008,
+        });
+      }
+    }
+
+    function animateSparkles() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      sparkles = sparkles.filter((p) => p.life > 0);
+      sparkles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.13;
+        p.vx *= 0.99;
+        p.rot += p.rotSpeed;
+        p.life -= p.decay;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        cCtx.restore();
+      });
+      requestAnimationFrame(animateSparkles);
+    }
+
+    // Candle Interaction
+    const candleFlame = document.getElementById('candleFlame');
+    const smokePuff = document.getElementById('smokePuff');
+    const candleBtn = document.getElementById('candleBtn');
+    const wishActionBtn = document.getElementById('wishActionBtn');
+    const wishReveal = document.getElementById('wishReveal');
+    const relightBtn = document.getElementById('relightBtn');
+    let lit = true;
+
+    function blowOutCandle() {
+      if (!lit) return;
+      lit = false;
+      candleFlame.classList.add('blown-out');
+      smokePuff.classList.remove('active');
+      void smokePuff.offsetWidth;
+      smokePuff.classList.add('active');
+
+      const rect = candleBtn.getBoundingClientRect();
+      launchSparkles(rect.left + rect.width / 2, rect.top + 8, 120);
+
+      setTimeout(() => {
+        wishReveal.classList.remove('hidden');
+        wishActionBtn.classList.add('hidden');
+      }, 350);
+    }
+
+    function relightCandle() {
+      lit = true;
+      candleFlame.classList.remove('blown-out');
+      wishReveal.classList.add('hidden');
+      wishActionBtn.classList.remove('hidden');
+    }
+
+    candleBtn.addEventListener('click', blowOutCandle);
+    wishActionBtn.addEventListener('click', blowOutCandle);
+    relightBtn.addEventListener('click', relightCandle);
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      initDust();
+    });
+    window.onload = () => {
+      resizeCanvases();
+      initDust();
+      animateDust();
+      animateSparkles();
+    };
+  </script>
+</body>
+</html>
